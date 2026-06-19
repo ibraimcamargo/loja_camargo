@@ -1,122 +1,52 @@
 <?php
 
-namespace DAL;
-
-include_once $_SERVER['DOCUMENT_ROOT'] . "/loja_camargo1/DAL/conexao.php";
-include_once $_SERVER['DOCUMENT_ROOT'] . "/loja_camargo1/MODEL/fornecedor.php";
+namespace MODEL;
 
 class Fornecedor {
 
-    public function Select() {
+    private $id;
+    private $nome;
+    private $cnpj;
+    private $telefone;
+    private $email;
 
-        $sql = "SELECT * FROM fornecedores";
-
-        $con = Conexao::conectar();
-
-        $registros = $con->query($sql);
-
-        Conexao::desconectar();
-
-        $lstFornecedor = array();
-
-        foreach ($registros as $linha) {
-
-            $fornecedor = new \MODEL\Fornecedor();
-
-            $fornecedor->setId($linha['id']);
-            $fornecedor->setNome($linha['nome']);
-            $fornecedor->setCnpj($linha['cnpj']);
-            $fornecedor->setTelefone($linha['telefone']);
-            $fornecedor->setEmail($linha['email']);
-
-            $lstFornecedor[] = $fornecedor;
-        }
-
-        return $lstFornecedor;
+    public function getId() {
+        return $this->id;
     }
 
-    public function SelectById(int $id) {
-
-        $sql = "SELECT * FROM fornecedores WHERE id = ?";
-
-        $con = Conexao::conectar();
-
-        $query = $con->prepare($sql);
-
-        $query->execute(array($id));
-
-        $linha = $query->fetch(\PDO::FETCH_ASSOC);
-
-        Conexao::desconectar();
-
-        $fornecedor = new \MODEL\Fornecedor();
-
-        $fornecedor->setId($linha['id']);
-        $fornecedor->setNome($linha['nome']);
-        $fornecedor->setCnpj($linha['cnpj']);
-        $fornecedor->setTelefone($linha['telefone']);
-        $fornecedor->setEmail($linha['email']);
-
-        return $fornecedor;
+    public function setId($id) {
+        $this->id = $id;
     }
 
-    public function Insert(\MODEL\Fornecedor $fornecedor) {
-
-        $sql = "INSERT INTO fornecedores
-                (nome, cnpj, telefone, email)
-                VALUES (?, ?, ?, ?)";
-
-        $con = Conexao::conectar();
-
-        $query = $con->prepare($sql);
-
-        $result = $query->execute(array(
-            $fornecedor->getNome(),
-            $fornecedor->getCnpj(),
-            $fornecedor->getTelefone(),
-            $fornecedor->getEmail()
-        ));
-
-        Conexao::desconectar();
-
-        return $result;
+    public function getNome() {
+        return $this->nome;
     }
 
-    public function Update(\MODEL\Fornecedor $fornecedor) {
-
-        $sql = "UPDATE fornecedores
-                SET nome = ?, cnpj = ?, telefone = ?, email = ?
-                WHERE id = ?";
-
-        $con = Conexao::conectar();
-
-        $query = $con->prepare($sql);
-
-        $result = $query->execute(array(
-            $fornecedor->getNome(),
-            $fornecedor->getCnpj(),
-            $fornecedor->getTelefone(),
-            $fornecedor->getEmail(),
-            $fornecedor->getId()
-        ));
-
-        Conexao::desconectar();
-
-        return $result;
+    public function setNome($nome) {
+        $this->nome = $nome;
     }
 
-    public function Delete(int $id) {
+    public function getCnpj() {
+        return $this->cnpj;
+    }
 
-        $sql = "DELETE FROM fornecedores WHERE id = ?";
+    public function setCnpj($cnpj) {
+        $this->cnpj = $cnpj;
+    }
 
-        $con = Conexao::conectar();
+    public function getTelefone() {
+        return $this->telefone;
+    }
 
-        $query = $con->prepare($sql);
+    public function setTelefone($telefone) {
+        $this->telefone = $telefone;
+    }
 
-        $result = $query->execute(array($id));
+    public function getEmail() {
+        return $this->email;
+    }
 
-        Conexao::desconectar();
-
-        return $result;
+    public function setEmail($email) {
+        $this->email = $email;
     }
 }

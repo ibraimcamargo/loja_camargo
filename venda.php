@@ -1,122 +1,52 @@
 <?php
 
-namespace DAL;
-
-include_once $_SERVER['DOCUMENT_ROOT'] . "/loja_camargo1/DAL/conexao.php";
-include_once $_SERVER['DOCUMENT_ROOT'] . "/loja_camargo1/MODEL/venda.php";
+namespace MODEL;
 
 class Venda {
 
-    public function Select() {
+    private $id;
+    private $id_cliente;
+    private $id_produto;
+    private $quantidade;
+    private $data_venda;
 
-        $sql = "SELECT * FROM vendas";
-
-        $con = Conexao::conectar();
-
-        $registros = $con->query($sql);
-
-        Conexao::desconectar();
-
-        $lstVenda = array();
-
-        foreach ($registros as $linha) {
-
-            $venda = new \MODEL\Venda();
-
-            $venda->setId($linha['id']);
-            $venda->setIdCliente($linha['id_cliente']);
-            $venda->setIdProduto($linha['id_produto']);
-            $venda->setQuantidade($linha['quantidade']);
-            $venda->setDataVenda($linha['data_venda']);
-
-            $lstVenda[] = $venda;
-        }
-
-        return $lstVenda;
+    public function getId() {
+        return $this->id;
     }
 
-    public function SelectById(int $id) {
-
-        $sql = "SELECT * FROM vendas WHERE id = ?";
-
-        $con = Conexao::conectar();
-
-        $query = $con->prepare($sql);
-
-        $query->execute(array($id));
-
-        $linha = $query->fetch(\PDO::FETCH_ASSOC);
-
-        Conexao::desconectar();
-
-        $venda = new \MODEL\Venda();
-
-        $venda->setId($linha['id']);
-        $venda->setIdCliente($linha['id_cliente']);
-        $venda->setIdProduto($linha['id_produto']);
-        $venda->setQuantidade($linha['quantidade']);
-        $venda->setDataVenda($linha['data_venda']);
-
-        return $venda;
+    public function setId($id) {
+        $this->id = $id;
     }
 
-    public function Insert(\MODEL\Venda $venda) {
-
-        $sql = "INSERT INTO vendas
-                (id_cliente, id_produto, quantidade)
-                VALUES (?, ?, ?)";
-
-        $con = Conexao::conectar();
-
-        $query = $con->prepare($sql);
-
-        $result = $query->execute(array(
-            $venda->getIdCliente(),
-            $venda->getIdProduto(),
-            $venda->getQuantidade()
-        ));
-
-        Conexao::desconectar();
-
-        return $result;
+    public function getIdCliente() {
+        return $this->id_cliente;
     }
 
-  public function Update(\MODEL\Venda $venda) {
+    public function setIdCliente($id_cliente) {
+        $this->id_cliente = $id_cliente;
+    }
 
-    $sql = "UPDATE vendas
-            SET id_cliente = ?,
-                id_produto = ?,
-                quantidade = ?
-            WHERE id = ?";
+    public function getIdProduto() {
+        return $this->id_produto;
+    }
 
-    $con = Conexao::conectar();
+    public function setIdProduto($id_produto) {
+        $this->id_produto = $id_produto;
+    }
 
-    $query = $con->prepare($sql);
+    public function getQuantidade() {
+        return $this->quantidade;
+    }
 
-    $result = $query->execute(array(
-        $venda->getIdCliente(),
-        $venda->getIdProduto(),
-        $venda->getQuantidade(),
-        $venda->getId()
-    ));
+    public function setQuantidade($quantidade) {
+        $this->quantidade = $quantidade;
+    }
 
-    Conexao::desconectar();
+    public function getDataVenda() {
+        return $this->data_venda;
+    }
 
-    return $result;
-}
-
-public function Delete(int $id) {
-
-    $sql = "DELETE FROM vendas WHERE id = ?";
-
-    $con = Conexao::conectar();
-
-    $query = $con->prepare($sql);
-
-    $result = $query->execute(array($id));
-
-    Conexao::desconectar();
-
-    return $result;
-}  
+    public function setDataVenda($data_venda) {
+        $this->data_venda = $data_venda;
+    }
 }

@@ -1,122 +1,52 @@
 <?php
 
-namespace DAL;
-
-include_once $_SERVER['DOCUMENT_ROOT'] . "/loja_camargo1/DAL/conexao.php";
-include_once $_SERVER['DOCUMENT_ROOT'] . "/loja_camargo1/MODEL/cliente.php";
+namespace MODEL;
 
 class Cliente {
 
-    public function Select() {
+    private $id;
+    private $nome;
+    private $cpf;
+    private $telefone;
+    private $email;
 
-        $sql = "SELECT * FROM clientes";
-
-        $con = Conexao::conectar();
-
-        $registros = $con->query($sql);
-
-        Conexao::desconectar();
-
-        $lstCliente = array();
-
-        foreach ($registros as $linha) {
-
-            $cliente = new \MODEL\Cliente();
-
-            $cliente->setId($linha['id']);
-            $cliente->setNome($linha['nome']);
-            $cliente->setCpf($linha['cpf']);
-            $cliente->setTelefone($linha['telefone']);
-            $cliente->setEmail($linha['email']);
-
-            $lstCliente[] = $cliente;
-        }
-
-        return $lstCliente;
+    public function getId() {
+        return $this->id;
     }
 
-    public function SelectById(int $id) {
-
-        $sql = "SELECT * FROM clientes WHERE id = ?";
-
-        $con = Conexao::conectar();
-
-        $query = $con->prepare($sql);
-
-        $query->execute(array($id));
-
-        $linha = $query->fetch(\PDO::FETCH_ASSOC);
-
-        Conexao::desconectar();
-
-        $cliente = new \MODEL\Cliente();
-
-        $cliente->setId($linha['id']);
-        $cliente->setNome($linha['nome']);
-        $cliente->setCpf($linha['cpf']);
-        $cliente->setTelefone($linha['telefone']);
-        $cliente->setEmail($linha['email']);
-
-        return $cliente;
+    public function setId($id) {
+        $this->id = $id;
     }
 
-    public function Insert(\MODEL\Cliente $cliente) {
-
-        $sql = "INSERT INTO clientes
-                (nome, cpf, telefone, email)
-                VALUES (?, ?, ?, ?)";
-
-        $con = Conexao::conectar();
-
-        $query = $con->prepare($sql);
-
-        $result = $query->execute(array(
-            $cliente->getNome(),
-            $cliente->getCpf(),
-            $cliente->getTelefone(),
-            $cliente->getEmail()
-        ));
-
-        Conexao::desconectar();
-
-        return $result;
+    public function getNome() {
+        return $this->nome;
     }
 
-    public function Update(\MODEL\Cliente $cliente) {
-
-        $sql = "UPDATE clientes
-                SET nome = ?, cpf = ?, telefone = ?, email = ?
-                WHERE id = ?";
-
-        $con = Conexao::conectar();
-
-        $query = $con->prepare($sql);
-
-        $result = $query->execute(array(
-            $cliente->getNome(),
-            $cliente->getCpf(),
-            $cliente->getTelefone(),
-            $cliente->getEmail(),
-            $cliente->getId()
-        ));
-
-        Conexao::desconectar();
-
-        return $result;
+    public function setNome($nome) {
+        $this->nome = $nome;
     }
 
-    public function Delete(int $id) {
+    public function getCpf() {
+        return $this->cpf;
+    }
 
-        $sql = "DELETE FROM clientes WHERE id = ?";
+    public function setCpf($cpf) {
+        $this->cpf = $cpf;
+    }
 
-        $con = Conexao::conectar();
+    public function getTelefone() {
+        return $this->telefone;
+    }
 
-        $query = $con->prepare($sql);
+    public function setTelefone($telefone) {
+        $this->telefone = $telefone;
+    }
 
-        $result = $query->execute(array($id));
+    public function getEmail() {
+        return $this->email;
+    }
 
-        Conexao::desconectar();
-
-        return $result;
+    public function setEmail($email) {
+        $this->email = $email;
     }
 }

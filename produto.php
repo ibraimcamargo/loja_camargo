@@ -1,130 +1,61 @@
 <?php
 
-namespace DAL;
-
-include_once $_SERVER['DOCUMENT_ROOT'] . "/loja_camargo1/DAL/conexao.php";
-include_once $_SERVER['DOCUMENT_ROOT'] . "/loja_camargo1/MODEL/produto.php";
+namespace MODEL;
 
 class Produto {
 
-    public function Select() {
+    private $id;
+    private $nome;
+    private $descricao;
+    private $preco;
+    private $estoque;
+    private $id_fornecedor;
 
-        $sql = "SELECT * FROM produtos";
-
-        $con = Conexao::conectar();
-
-        $registros = $con->query($sql);
-
-        Conexao::desconectar();
-
-        $lstProduto = array();
-
-        foreach ($registros as $linha) {
-
-            $produto = new \MODEL\Produto();
-
-            $produto->setId($linha['id']);
-            $produto->setNome($linha['nome']);
-            $produto->setDescricao($linha['descricao']);
-            $produto->setPreco($linha['preco']);
-            $produto->setEstoque($linha['estoque']);
-            $produto->setIdFornecedor($linha['id_fornecedor']);
-
-            $lstProduto[] = $produto;
-        }
-
-        return $lstProduto;
+    public function getId() {
+        return $this->id;
     }
 
-    public function SelectById(int $id) {
-
-        $sql = "SELECT * FROM produtos WHERE id = ?";
-
-        $con = Conexao::conectar();
-
-        $query = $con->prepare($sql);
-
-        $query->execute(array($id));
-
-        $linha = $query->fetch(\PDO::FETCH_ASSOC);
-
-        Conexao::desconectar();
-
-        $produto = new \MODEL\Produto();
-
-        $produto->setId($linha['id']);
-        $produto->setNome($linha['nome']);
-        $produto->setDescricao($linha['descricao']);
-        $produto->setPreco($linha['preco']);
-        $produto->setEstoque($linha['estoque']);
-        $produto->setIdFornecedor($linha['id_fornecedor']);
-
-        return $produto;
+    public function setId($id) {
+        $this->id = $id;
     }
 
-    public function Insert(\MODEL\Produto $produto) {
-
-        $sql = "INSERT INTO produtos
-                (nome, descricao, preco, estoque, id_fornecedor)
-                VALUES (?, ?, ?, ?, ?)";
-
-        $con = Conexao::conectar();
-
-        $query = $con->prepare($sql);
-
-        $result = $query->execute(array(
-            $produto->getNome(),
-            $produto->getDescricao(),
-            $produto->getPreco(),
-            $produto->getEstoque(),
-            $produto->getIdFornecedor()
-        ));
-
-        Conexao::desconectar();
-
-        return $result;
+    public function getNome() {
+        return $this->nome;
     }
 
-    public function Update(\MODEL\Produto $produto) {
-
-        $sql = "UPDATE produtos
-                SET nome = ?,
-                    descricao = ?,
-                    preco = ?,
-                    estoque = ?,
-                    id_fornecedor = ?
-                WHERE id = ?";
-
-        $con = Conexao::conectar();
-
-        $query = $con->prepare($sql);
-
-        $result = $query->execute(array(
-            $produto->getNome(),
-            $produto->getDescricao(),
-            $produto->getPreco(),
-            $produto->getEstoque(),
-            $produto->getIdFornecedor(),
-            $produto->getId()
-        ));
-
-        Conexao::desconectar();
-
-        return $result;
+    public function setNome($nome) {
+        $this->nome = $nome;
     }
 
-    public function Delete(int $id) {
+    public function getDescricao() {
+        return $this->descricao;
+    }
 
-        $sql = "DELETE FROM produtos WHERE id = ?";
+    public function setDescricao($descricao) {
+        $this->descricao = $descricao;
+    }
 
-        $con = Conexao::conectar();
+    public function getPreco() {
+        return $this->preco;
+    }
 
-        $query = $con->prepare($sql);
+    public function setPreco($preco) {
+        $this->preco = $preco;
+    }
 
-        $result = $query->execute(array($id));
+    public function getEstoque() {
+        return $this->estoque;
+    }
 
-        Conexao::desconectar();
+    public function setEstoque($estoque) {
+        $this->estoque = $estoque;
+    }
 
-        return $result;
+    public function getIdFornecedor() {
+        return $this->id_fornecedor;
+    }
+
+    public function setIdFornecedor($id_fornecedor) {
+        $this->id_fornecedor = $id_fornecedor;
     }
 }
